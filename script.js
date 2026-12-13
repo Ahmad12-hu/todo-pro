@@ -6,11 +6,58 @@ const STORAGE_KEYS = {
   theme: "essentiel-theme-v1",
 };
 
+/**
+ * Anciennes catégories par défaut qui ont été supprimées.
+ * Toute tâche stockée avec l'une de ces catégories est migrée vers "Autre".
+ */
+const OLD_DEFAULT_CATEGORIES = ["Personnel", "Travail", "Études", "Bien-être"];
+
+/**
+ * Catégorie de remplacement pour les tâches dont la catégorie d'origine n'existe plus.
+ */
+const FALLBACK_CATEGORY = "Autre";
+
 const DEFAULT_CATEGORIES = [
-  { name: "Personnel", color: "#d88968" },
-  { name: "Travail", color: "#748aa1" },
-  { name: "Études", color: "#9b84ad" },
-  { name: "Bien-être", color: "#78967d" },
+  // Web
+  { name: "JavaScript", groupe: "Web", color: "#e7b91a", icone: "JS" },
+  { name: "TypeScript", groupe: "Web", color: "#3178c6", icone: "TS" },
+  { name: "HTML", groupe: "Web", color: "#e34c26", icone: "HT" },
+  { name: "CSS", groupe: "Web", color: "#087ea4", icone: "CS" },
+  { name: "PHP", groupe: "Web", color: "#777bb4", icone: "PH" },
+
+  // Généralistes
+  { name: "Python", groupe: "Généralistes", color: "#3776ab", icone: "PY" },
+  { name: "Java", groupe: "Généralistes", color: "#e76f00", icone: "JV" },
+  { name: "C", groupe: "Généralistes", color: "#6a86a9", icone: "C" },
+  { name: "C++", groupe: "Généralistes", color: "#3d7bb4", icone: "C++" },
+  { name: "C#", groupe: "Généralistes", color: "#68217a", icone: "C#" },
+  { name: "Go", groupe: "Généralistes", color: "#00add8", icone: "GO" },
+  { name: "Rust", groupe: "Généralistes", color: "#dea584", icone: "RS" },
+  { name: "Kotlin", groupe: "Généralistes", color: "#7f52ff", icone: "KT" },
+  { name: "Swift", groupe: "Généralistes", color: "#f54c2a", icone: "SW" },
+  { name: "Dart", groupe: "Généralistes", color: "#0175c2", icone: "DA" },
+  { name: "Ruby", groupe: "Généralistes", color: "#cc342d", icone: "RB" },
+
+  // Données et scripts
+  { name: "SQL", groupe: "Données et scripts", color: "#4a77a8", icone: "SQL" },
+  { name: "R", groupe: "Données et scripts", color: "#216c8e", icone: "R" },
+  { name: "MATLAB", groupe: "Données et scripts", color: "#f0e04a", icone: "MA" },
+  { name: "Bash / Shell", groupe: "Données et scripts", color: "#4eaa25", icone: "SH" },
+  { name: "PowerShell", groupe: "Données et scripts", color: "#012456", icone: "PS" },
+  { name: "Lua", groupe: "Données et scripts", color: "#000080", icone: "LU" },
+  { name: "Perl", groupe: "Données et scripts", color: "#0000a0", icone: "PE" },
+
+  // Autres
+  { name: "Scala", groupe: "Autres", color: "#dc322f", icone: "SC" },
+  { name: "Haskell", groupe: "Autres", color: "#5e5086", icone: "HS" },
+  { name: "Elixir", groupe: "Autres", color: "#4b2759", icone: "EL" },
+  { name: "Julia", groupe: "Autres", color: "#a270ba", icone: "JU" },
+  { name: "Assembly", groupe: "Autres", color: "#8e43ad", icone: "AS" },
+  { name: "Objective-C", groupe: "Autres", color: "#0e78c3", icone: "OC" },
+  { name: "Solidity", groupe: "Autres", color: "#404040", icone: "SO" },
+
+  // Catégorie fourre-tout (toujours en fin de liste)
+  { name: "Autre", groupe: "Autre", color: "#697386", icone: "…" },
 ];
 
 const PRIORITY_ORDER = { haute: 0, moyenne: 1, basse: 2 };
@@ -66,7 +113,15 @@ function loadTasks() {
   try {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) throw new TypeError("La liste sauvegardée n'est pas un tableau.");
-    const validTasks = parsed.filter(isValidTask);
+
+    const migratedTasks = parsed.map((task) => {
+      if (OLD_DEFAULT_CATEGORIES.includes(task.category)) {
+        return { ...task, category: FALLBACK_CATEGORY };
+      }
+      return task;
+    });
+
+    const validTasks = migratedTasks.filter(isValidTask);
     if (validTasks.length !== parsed.length) {
       queueMicrotask(() =>
         showToast("Certaines tâches sauvegardées étaient invalides et ont été ignorées."),
@@ -160,6 +215,8 @@ function isValidCategory(category) {
     typeof category.name === "string" &&
     category.name.trim().length > 0 &&
     category.name.length <= 32 &&
+    typeof category.groupe === "string" &&
+    category.groupe.trim().length > 0 &&
     typeof category.color === "string" &&
     /^#[\da-f]{6}$/i.test(category.color),
   );
@@ -485,6 +542,17 @@ function handleEditTask(event) {
 function openCategoryDialog() {
   $("#category-form").reset();
   setFormMessage($("#category-message"), "");
+
+  const groupeSelect = $("#category-groupe");
+  groupeSelect.replaceChildren();
+  const groupes = new Set(categories.map((c) => c.groupe));
+  for (const g of groupes) {
+    const option = document.createElement("option");
+    option.value = g;
+    option.textContent = g;
+    groupeSelect.append(option);
+  }
+
   $("#category-dialog").showModal();
   $("#category-name").focus();
 }
@@ -496,10 +564,11 @@ function handleAddCategory(event) {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const name = String(data.get("name") || "").trim();
+  const groupe = String(data.get("groupe") || "Autre").trim();
   const color = String(data.get("color") || "");
   const message = $("#category-message");
 
-  if (!name || !/^#[\da-f]{6}$/i.test(color)) {
+  if (!name || !groupe || !/^#[\da-f]{6}$/i.test(color)) {
     setFormMessage(message, "Indique un nom et une couleur valides.");
     return;
   }
@@ -511,7 +580,7 @@ function handleAddCategory(event) {
     return;
   }
 
-  const category = { name, color };
+  const category = { name, groupe, color };
   categories.push(category);
   if (
     !writeStorage(
@@ -545,10 +614,41 @@ function renderCategoryOptions() {
   filterSelect.replaceChildren(makeOption("toutes", "Toutes les catégories"));
   taskSelect.append(makeOption("", "Choisir une catégorie"));
 
+  // Regroupe par optgroup
+  const groupes = new Map();
   for (const category of categories) {
-    taskSelect.append(makeOption(category.name, category.name));
-    editSelect.append(makeOption(category.name, category.name));
-    filterSelect.append(makeOption(category.name, category.name));
+    if (!groupes.has(category.groupe)) {
+      groupes.set(category.groupe, []);
+    }
+    groupes.get(category.groupe).push(category);
+  }
+
+  const createOptgroup = (label, categories, targetSelect, showCount, tasks) => {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const category of categories) {
+      let labelText = `${category.icone || ""} ${category.name}`;
+      if (showCount && tasks) {
+        const count = tasks.filter((t) => t.category === category.name).length;
+        labelText += ` (${count})`;
+      }
+      const option = document.createElement("option");
+      option.value = category.name;
+      option.textContent = labelText;
+      group.append(option);
+    }
+    targetSelect.append(group);
+  };
+
+  // Pour le formulaire et l'édition (sans compteur)
+  for (const [groupeName, cats] of groupes) {
+    createOptgroup(groupeName, cats, taskSelect, false, null);
+    createOptgroup(groupeName, cats, editSelect, false, null);
+  }
+
+  // Pour le filtre (avec compteur)
+  for (const [groupeName, cats] of groupes) {
+    createOptgroup(groupeName, cats, filterSelect, true, tasks);
   }
 
   taskSelect.value = categories.some((item) => item.name === previousTask) ? previousTask : "";

@@ -1,33 +1,50 @@
 /**
  * Tableau unique contenant toutes les catégories disponibles.
+ * Les langages de programmation sont regroupés par famille :
+ * Web, Généralistes, Données et scripts, Autres.
+ * Une catégorie "Autre" est ajoutée à la fin pour les cas non couverts.
  * Pour ajouter une catégorie : ajoute simplement un objet dans cette liste.
  */
 export const CATEGORIES = [
-  { nom: "JavaScript", groupe: "Langages", couleur: "#e7b91a", icone: "JS" },
-  { nom: "TypeScript", groupe: "Langages", couleur: "#3178c6", icone: "TS" },
-  { nom: "Python", groupe: "Langages", couleur: "#3776ab", icone: "PY" },
-  { nom: "C", groupe: "Langages", couleur: "#6a86a9", icone: "C" },
-  { nom: "C++", groupe: "Langages", couleur: "#3d7bb4", icone: "C++" },
-  { nom: "Java", groupe: "Langages", couleur: "#e76f00", icone: "JV" },
-  { nom: "SQL", groupe: "Langages", couleur: "#4a77a8", icone: "SQL" },
-  { nom: "Bash", groupe: "Langages", couleur: "#4eaa25", icone: "SH" },
-  { nom: "React", groupe: "Frameworks et bibliothèques", couleur: "#087ea4", icone: "RE" },
-  {
-    nom: "Node.js / Express",
-    groupe: "Frameworks et bibliothèques",
-    couleur: "#4a9c3c",
-    icone: "N",
-  },
-  { nom: "Django", groupe: "Frameworks et bibliothèques", couleur: "#28785b", icone: "DJ" },
-  { nom: "Flask", groupe: "Frameworks et bibliothèques", couleur: "#555555", icone: "FL" },
-  { nom: "FastAPI", groupe: "Frameworks et bibliothèques", couleur: "#0798a3", icone: "FA" },
-  { nom: "Tailwind CSS", groupe: "Frameworks et bibliothèques", couleur: "#087ea4", icone: "TW" },
-  { nom: "HTML/CSS", groupe: "Web", couleur: "#e34c26", icone: "HC" },
-  { nom: "API REST", groupe: "Web", couleur: "#7652c7", icone: "API" },
-  { nom: "Git/GitHub", groupe: "Outils et DevOps", couleur: "#dc6c35", icone: "GH" },
-  { nom: "Docker", groupe: "Outils et DevOps", couleur: "#2680c8", icone: "DK" },
-  { nom: "Linux", groupe: "Outils et DevOps", couleur: "#7b6a27", icone: "LX" },
-  { nom: "Terraform", groupe: "Outils et DevOps", couleur: "#7251a6", icone: "TF" },
+  // Web
+  { nom: "JavaScript", groupe: "Web", couleur: "#e7b91a", icone: "JS" },
+  { nom: "TypeScript", groupe: "Web", couleur: "#3178c6", icone: "TS" },
+  { nom: "HTML", groupe: "Web", couleur: "#e34c26", icone: "HT" },
+  { nom: "CSS", groupe: "Web", couleur: "#087ea4", icone: "CS" },
+  { nom: "PHP", groupe: "Web", couleur: "#777bb4", icone: "PH" },
+
+  // Généralistes
+  { nom: "Python", groupe: "Généralistes", couleur: "#3776ab", icone: "PY" },
+  { nom: "Java", groupe: "Généralistes", couleur: "#e76f00", icone: "JV" },
+  { nom: "C", groupe: "Généralistes", couleur: "#6a86a9", icone: "C" },
+  { nom: "C++", groupe: "Généralistes", couleur: "#3d7bb4", icone: "C++" },
+  { nom: "C#", groupe: "Généralistes", couleur: "#68217a", icone: "C#" },
+  { nom: "Go", groupe: "Généralistes", couleur: "#00add8", icone: "GO" },
+  { nom: "Rust", groupe: "Généralistes", couleur: "#dea584", icone: "RS" },
+  { nom: "Kotlin", groupe: "Généralistes", couleur: "#7f52ff", icone: "KT" },
+  { nom: "Swift", groupe: "Généralistes", couleur: "#f54c2a", icone: "SW" },
+  { nom: "Dart", groupe: "Généralistes", couleur: "#0175c2", icone: "DA" },
+  { nom: "Ruby", groupe: "Généralistes", couleur: "#cc342d", icone: "RB" },
+
+  // Données et scripts
+  { nom: "SQL", groupe: "Données et scripts", couleur: "#4a77a8", icone: "SQL" },
+  { nom: "R", groupe: "Données et scripts", couleur: "#216c8e", icone: "R" },
+  { nom: "MATLAB", groupe: "Données et scripts", couleur: "#f0e04a", icone: "MA" },
+  { nom: "Bash / Shell", groupe: "Données et scripts", couleur: "#4eaa25", icone: "SH" },
+  { nom: "PowerShell", groupe: "Données et scripts", couleur: "#012456", icone: "PS" },
+  { nom: "Lua", groupe: "Données et scripts", couleur: "#000080", icone: "LU" },
+  { nom: "Perl", groupe: "Données et scripts", couleur: "#0000a0", icone: "PE" },
+
+  // Autres
+  { nom: "Scala", groupe: "Autres", couleur: "#dc322f", icone: "SC" },
+  { nom: "Haskell", groupe: "Autres", couleur: "#5e5086", icone: "HS" },
+  { nom: "Elixir", groupe: "Autres", couleur: "#4b2759", icone: "EL" },
+  { nom: "Julia", groupe: "Autres", couleur: "#a270ba", icone: "JU" },
+  { nom: "Assembly", groupe: "Autres", couleur: "#8e43ad", icone: "AS" },
+  { nom: "Objective-C", groupe: "Autres", couleur: "#0e78c3", icone: "OC" },
+  { nom: "Solidity", groupe: "Autres", couleur: "#404040", icone: "SO" },
+
+  // Catégorie fourre-tout (toujours en fin de liste)
   { nom: "Autre", groupe: "Autre", couleur: "#697386", icone: "…" },
 ];
 

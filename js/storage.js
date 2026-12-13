@@ -2,6 +2,17 @@ export const TASKS_STORAGE_KEY = "todo-pro-tasks-v1";
 export const THEME_STORAGE_KEY = "todo-pro-theme-v1";
 
 /**
+ * Anciennes catégories par défaut qui ont été supprimées.
+ * Toute tâche stockée avec l'une de ces catégories est migrée vers "Autre".
+ */
+export const OLD_DEFAULT_CATEGORIES = ["Personnel", "Travail", "Études", "Bien-être"];
+
+/**
+ * Catégorie de remplacement pour les tâches dont la catégorie d'origine n'existe plus.
+ */
+export const FALLBACK_CATEGORY = "Autre";
+
+/**
  * Exécute une lecture dans localStorage et transforme les erreurs en valeur sûre.
  * @param {string} key Clé à lire.
  * @returns {string|null} Texte sauvegardé ou null.
@@ -39,6 +50,13 @@ export function writeStorage(key, value) {
  * Charge les tâches depuis localStorage.
  * @returns {Array<object>} Liste valide de tâches.
  */
+/**
+ * Charge les tâches depuis localStorage.
+ * Les tâches dont la catégorie fait partie des anciennes catégories par défaut
+ * (Personnel, Travail, Études, Bien-être) sont migrées vers la catégorie "Autre"
+ * afin qu'aucune tâche ne soit perdue.
+ * @returns {Array<object>} Liste valide de tâches.
+ */
 export function loadTasks() {
   const rawValue = readStorage(TASKS_STORAGE_KEY);
   if (!rawValue) {
@@ -47,7 +65,18 @@ export function loadTasks() {
 
   try {
     const tasks = JSON.parse(rawValue);
-    return Array.isArray(tasks) ? tasks.filter(isValidTask) : [];
+    if (!Array.isArray(tasks)) {
+      return [];
+    }
+
+    const migratedTasks = tasks.map((task) => {
+      if (OLD_DEFAULT_CATEGORIES.includes(task.category)) {
+        return { ...task, category: FALLBACK_CATEGORY };
+      }
+      return task;
+    });
+
+    return migratedTasks.filter(isValidTask);
   } catch (error) {
     console.warn("Les tâches sauvegardées sont corrompues.", error);
     return [];
