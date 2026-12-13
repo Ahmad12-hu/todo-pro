@@ -11,7 +11,10 @@ test("CATEGORIES contient JavaScript et Python", () => {
 test("CATEGORIES ne contient plus les anciennes catégories par défaut", () => {
   const ancienNoms = ["Personnel", "Travail", "Études", "Bien-être"];
   for (const nom of ancienNoms) {
-    assert.ok(!CATEGORIES.some((category) => category.nom === nom), `${nom} ne devrait plus exister`);
+    assert.ok(
+      !CATEGORIES.some((category) => category.nom === nom),
+      `${nom} ne devrait plus exister`,
+    );
   }
 });
 
