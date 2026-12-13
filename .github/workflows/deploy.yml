@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html dist/index.html
+          cp style.css script.js dist/
+          cp app-icon.svg manifest.json service-worker.js dist/
           cp -R css js dist/
           if [ -d assets ]; then cp -R assets dist/; fi
 
