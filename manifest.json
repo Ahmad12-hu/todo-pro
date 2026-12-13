@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Essentiel — Ta journée, en mieux",
+  "name": "Essentiel",
   "short_name": "Essentiel",
-  "description": "Une liste de tâches élégante, privée et disponible hors ligne.",
+  "description": "Une liste de tâches privée et hors ligne.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

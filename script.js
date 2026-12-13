@@ -369,7 +369,7 @@ function handleAddTask(event) {
   const message = $("#task-message");
 
   if (!title) {
-    setFormMessage(message, "Ajoute un titre pour ta tâche.");
+    setFormMessage(message, "Il manque un titre.");
     $("#task-title").focus();
     return;
   }
@@ -405,7 +405,7 @@ function handleAddTask(event) {
   renderApplication();
   setFormMessage(
     message,
-    saved ? "C’est noté. Une chose à la fois." : "Tâche ajoutée, mais la sauvegarde a échoué.",
+    saved ? "Tâche ajoutée." : "Tâche ajoutée, mais la sauvegarde a échoué.",
     saved ? "success" : "error",
   );
   $("#task-title").focus();
@@ -736,9 +736,9 @@ function renderApplication() {
   const empty = visibleTasks.length === 0;
   $("#empty-state").hidden = !empty;
   if (empty && tasks.length === 0) {
-    $("#empty-title").textContent = "Tout commence par un petit pas.";
+    $("#empty-title").textContent = "Rien pour l’instant.";
     $("#empty-description").textContent =
-      "Ajoute ta première tâche et crée une journée qui te ressemble.";
+      "Ajoute ta première tâche pour commencer.";
     $("#empty-add-button").hidden = false;
   } else if (empty) {
     $("#empty-title").textContent = "Rien à afficher pour le moment.";
