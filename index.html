@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Une liste de tâches élégante, privée et toujours à portée de main."
+    />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Essentiel — Ta journée, en mieux</title>
+    <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Essentiel, accueil">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="m5 12.5 4.3 4.3L19 7"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>essentiel<span class="brand__dot">.</span></span>
+      </a>
+      <div class="topbar__actions">
+        <button class="icon-button install-button" id="install-button" type="button">
+          <span aria-hidden="true">↓</span>
+          <span>Installer</span>
+        </button>
+        <button
+          class="icon-button notification-button"
+          id="notification-button"
+          type="button"
+          aria-label="Activer les notifications de rappel"
+          aria-pressed="false"
+          title="Activer les rappels"
+        >
+          <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span class="notification-label">Activer les rappels</span>
+        </button>
+        <button
+          class="icon-button theme-button"
+          id="theme-button"
+          type="button"
+          aria-label="Activer le thème sombre"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            />
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout" id="main">
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome__copy">
+          <p class="eyebrow" id="today-label">TON ESPACE PERSONNEL</p>
+          <h1 id="welcome-title">Fais de la place<br />à l’essentiel<span>.</span></h1>
+          <p class="welcome__subtitle">Un pas après l’autre. Tu es exactement où il faut.</p>
+        </div>
+        <div class="welcome__art" aria-hidden="true">
+          <span class="art-sun"></span>
+          <span class="art-orbit art-orbit--one"></span>
+          <span class="art-orbit art-orbit--two"></span>
+          <span class="art-star art-star--one">✳</span>
+          <span class="art-star art-star--two">✦</span>
+          <span class="art-plant"><i></i><i></i><i></i><b></b></span>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Tableau de bord des tâches">
+        <article class="stat-card stat-card--total">
+          <span class="stat-card__icon" aria-hidden="true">✦</span>
+          <div>
+            <p class="stat-card__label">Tâches au total</p>
+            <p class="stat-card__value" id="total-count">0</p>
+          </div>
+        </article>
+        <article class="stat-card stat-card--progress">
+          <span class="stat-card__icon" aria-hidden="true">↗</span>
+          <div class="stat-card__body">
+            <div class="stat-card__line">
+              <p class="stat-card__label">Ta progression</p>
+              <p class="stat-card__value stat-card__value--small" id="progress-value">0 %</p>
+            </div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="progressbar"
+              aria-label="Progression des tâches terminées"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+          </div>
+        </article>
+        <article class="stat-card stat-card--late">
+          <span class="stat-card__icon" aria-hidden="true">◷</span>
+          <div>
+            <p class="stat-card__label">À ne pas oublier</p>
+            <p class="stat-card__value" id="overdue-count">0 <span>en retard</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="workspace" aria-label="Organisation des tâches">
+        <aside class="sidebar" aria-label="Filtres de tâches">
+          <div class="sidebar__heading">
+            <h2>Vue d’ensemble</h2>
+          </div>
+          <nav class="filter-nav" id="filter-nav" aria-label="Filtrer par état">
+            <button
+              class="filter-link is-active"
+              type="button"
+              data-filter="toutes"
+              aria-pressed="true"
+            >
+              <span class="filter-link__icon" aria-hidden="true">▦</span>
+              <span>Toutes les tâches</span>
+              <span class="filter-link__count" id="all-filter-count">0</span>
+            </button>
+            <button class="filter-link" type="button" data-filter="a-faire" aria-pressed="false">
+              <span class="filter-link__icon" aria-hidden="true">○</span>
+              <span>À faire</span>
+              <span class="filter-link__count" id="todo-filter-count">0</span>
+            </button>
+            <button class="filter-link" type="button" data-filter="terminees" aria-pressed="false">
+              <span class="filter-link__icon" aria-hidden="true">✓</span>
+              <span>Terminées</span>
+              <span class="filter-link__count" id="done-filter-count">0</span>
+            </button>
+            <button class="filter-link" type="button" data-filter="en-retard" aria-pressed="false">
+              <span class="filter-link__icon filter-link__icon--late" aria-hidden="true">!</span>
+              <span>En retard</span>
+              <span class="filter-link__count" id="late-filter-count">0</span>
+            </button>
+            <button class="filter-link" type="button" data-filter="aujourdhui" aria-pressed="false">
+              <span class="filter-link__icon" aria-hidden="true">◷</span>
+              <span>Aujourd’hui</span>
+              <span class="filter-link__count" id="today-filter-count">0</span>
+            </button>
+          </nav>
+
+          <div class="sidebar__categories">
+            <div class="sidebar__heading">
+              <h2>Mes catégories</h2>
+              <button
+                class="small-icon-button"
+                id="new-category-button"
+                type="button"
+                aria-label="Créer une catégorie"
+                title="Créer une catégorie"
+              >
+                +
+              </button>
+            </div>
+            <label class="visually-hidden" for="category-filter">Filtrer par catégorie</label>
+            <select id="category-filter" class="category-select">
+              <option value="toutes">Toutes les catégories</option>
+            </select>
+          </div>
+
+          <p class="privacy-note">
+            <span aria-hidden="true">⌑</span>
+            Tes tâches restent privées sur cet appareil.
+          </p>
+        </aside>
+
+        <div class="task-area">
+          <section class="quick-add" aria-labelledby="quick-add-title">
+            <div class="quick-add__heading">
+              <div>
+                <p class="eyebrow">UN NOUVEAU DÉPART</p>
+                <h2 id="quick-add-title">Ajouter une tâche</h2>
+              </div>
+              <span class="quick-add__sparkle" aria-hidden="true">✳</span>
+            </div>
+            <form id="task-form" class="task-form">
+              <div class="form-field form-field--title">
+                <label for="task-title">Qu’aimerais-tu accomplir ?</label>
+                <input
+                  id="task-title"
+                  name="title"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Ex. Prendre un moment pour moi"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="task-description">Un détail en plus <span>(facultatif)</span></label>
+                <input
+                  id="task-description"
+                  name="description"
+                  type="text"
+                  maxlength="500"
+                  placeholder="Une petite note pour t’aider"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="task-form__options">
+                <div class="form-field">
+                  <label for="task-category">Catégorie</label>
+                  <select id="task-category" name="category" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="task-priority">Priorité</label>
+                  <select id="task-priority" name="priority">
+                    <option value="basse">Basse</option>
+                    <option value="moyenne" selected>Moyenne</option>
+                    <option value="haute">Haute</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="task-due-date">Date limite</label>
+                  <input id="task-due-date" name="dueDate" type="date" />
+                </div>
+                <div class="form-field">
+                  <label for="task-reminder-at">Me rappeler</label>
+                  <input id="task-reminder-at" name="reminderAt" type="datetime-local" />
+                  <p class="form-hint">Quand Essentiel est ouvert.</p>
+                </div>
+                <button class="button button--primary add-button" type="submit">
+                  <span aria-hidden="true">+</span> Ajouter
+                </button>
+              </div>
+              <p class="form-message" id="task-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="tasks-section" aria-labelledby="tasks-heading">
+            <div class="tasks-heading">
+              <div>
+                <p class="eyebrow">TON PETIT PAS DU JOUR</p>
+                <h2 id="tasks-heading">Mes tâches <span id="heading-count">0</span></h2>
+              </div>
+              <div class="list-actions">
+                <button class="text-button" id="export-button" type="button">
+                  <span aria-hidden="true">↥</span> Exporter
+                </button>
+                <label class="text-button import-button" for="import-input">
+                  <span aria-hidden="true">↧</span> Importer
+                </label>
+                <input
+                  id="import-input"
+                  class="visually-hidden"
+                  type="file"
+                  accept=".json,application/json"
+                />
+              </div>
+            </div>
+
+            <div class="task-controls">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <label class="visually-hidden" for="task-search">Rechercher une tâche</label>
+                <input
+                  id="task-search"
+                  type="search"
+                  placeholder="Rechercher une tâche…"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="sort-box">
+                <label for="sort-select">Trier par</label>
+                <select id="sort-select">
+                  <option value="manuel">Mon ordre</option>
+                  <option value="date">Date limite</option>
+                  <option value="priorite">Priorité</option>
+                  <option value="alphabetique">Ordre alphabétique</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="results-count" id="results-count" aria-live="polite">0 tâche</p>
+            <ul class="task-list" id="task-list" aria-label="Liste des tâches"></ul>
+            <div class="empty-state" id="empty-state">
+              <span class="empty-state__illustration" aria-hidden="true">✿</span>
+              <h3 id="empty-title">Tout commence par un petit pas.</h3>
+              <p id="empty-description">
+                Ajoute ta première tâche et crée une journée qui te ressemble.
+              </p>
+              <button
+                class="button button--primary empty-state__button"
+                id="empty-add-button"
+                type="button"
+              >
+                Créer ma première tâche
+              </button>
+            </div>
+          </section>
+
+          <section class="data-actions" aria-label="Sauvegarder et restaurer les tâches">
+            <p>Un nouveau téléphone ? Garde une copie de ta liste.</p>
+            <div>
+              <button class="quiet-button" id="export-secondary-button" type="button">
+                Sauvegarder mes tâches
+              </button>
+              <label class="quiet-button" for="import-input">Restaurer une sauvegarde</label>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer__mark" aria-hidden="true">✳</span>
+      <p>À ton rythme. À ta façon.</p>
+      <span>Tes données, ton espace.</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button id="undo-button" type="button" hidden>Annuler</button>
+      <button
+        class="toast__close"
+        id="close-toast-button"
+        type="button"
+        aria-label="Fermer le message"
+      >
+        ×
+      </button>
+    </div>
+
+    <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+      <form class="dialog__form" id="edit-form">
+        <div class="dialog__heading">
+          <div>
+            <p class="eyebrow">UN PETIT AJUSTEMENT</p>
+            <h2 id="edit-dialog-title">Modifier la tâche</h2>
+          </div>
+          <button
+            class="small-icon-button"
+            id="close-edit-dialog"
+            type="button"
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+        </div>
+        <input id="edit-id" name="id" type="hidden" />
+        <div class="form-field">
+          <label for="edit-title">Tâche</label>
+          <input id="edit-title" name="title" type="text" maxlength="120" required />
+        </div>
+        <div class="form-field">
+          <label for="edit-description">Description <span>(facultatif)</span></label>
+          <textarea id="edit-description" name="description" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="dialog__grid">
+          <div class="form-field">
+            <label for="edit-category">Catégorie</label>
+            <select id="edit-category" name="category" required></select>
+          </div>
+          <div class="form-field">
+            <label for="edit-priority">Priorité</label>
+            <select id="edit-priority" name="priority">
+              <option value="basse">Basse</option>
+              <option value="moyenne">Moyenne</option>
+              <option value="haute">Haute</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="edit-due-date">Date limite</label>
+          <input id="edit-due-date" name="dueDate" type="date" />
+        </div>
+        <div class="form-field">
+          <label for="edit-reminder-at">Me rappeler <span>(facultatif)</span></label>
+          <input id="edit-reminder-at" name="reminderAt" type="datetime-local" />
+          <p class="form-hint">Le rappel se déclenche quand Essentiel est ouvert.</p>
+        </div>
+        <p class="form-message" id="edit-message" role="status"></p>
+        <div class="dialog__actions">
+          <button class="button button--secondary" id="cancel-edit" type="button">Annuler</button>
+          <button class="button button--primary" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      class="dialog dialog--small"
+      id="category-dialog"
+      aria-labelledby="category-dialog-title"
+    >
+      <form class="dialog__form" id="category-form">
+        <div class="dialog__heading">
+          <div>
+            <p class="eyebrow">À TON IMAGE</p>
+            <h2 id="category-dialog-title">Nouvelle catégorie</h2>
+          </div>
+          <button
+            class="small-icon-button"
+            id="close-category-dialog"
+            type="button"
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+        </div>
+        <div class="form-field">
+          <label for="category-name">Nom de la catégorie</label>
+          <input
+            id="category-name"
+            name="name"
+            type="text"
+            maxlength="32"
+            placeholder="Ex. Créativité"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="category-color">Sa couleur</label>
+          <div class="color-picker">
+            <input id="category-color" name="color" type="color" value="#d88968" />
+            <span>Choisis une couleur qui te plaît.</span>
+          </div>
+        </div>
+        <p class="form-message" id="category-message" role="status"></p>
+        <div class="dialog__actions">
+          <button class="button button--secondary" id="cancel-category" type="button">
+            Annuler
+          </button>
+          <button class="button button--primary" type="submit">Créer la catégorie</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript-message">
+        Active JavaScript pour utiliser Essentiel et sauvegarder tes tâches.
+      </p>
+    </noscript>
+  </body>
+</html>

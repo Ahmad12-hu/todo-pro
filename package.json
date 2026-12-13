@@ -1,0 +1,19 @@
+{
+  "name": "todo-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Application To-Do List moderne en JavaScript pur.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.4"
+  }
+}

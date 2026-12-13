@@ -1,0 +1,16 @@
+# Dépendances et fichiers générés
+node_modules/
+dist/
+coverage/
+
+# Journaux et fichiers temporaires
+*.log
+.eslintcache
+.prettier-cache
+
+# Fichiers propres au système et aux éditeurs
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
